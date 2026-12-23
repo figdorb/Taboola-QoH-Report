@@ -39,3 +39,8 @@ test('reads the sheet date', () => assert.strictEqual(asOfDate([['a', 'as_of_dat
 test('escapes formulas and quotes in the export', () => {
   assert.strictEqual(toCSV([['=1+1', 'a,"b"']]), '\'=1+1,"a,""b"""');
 });
+test('can show small groups when the minimum is lowered', () => {
+  const rows = [...hires(1, { s: 'a' }), ...hires(6, { s: 'b' })];
+  assert.deepStrictEqual(breakdown(rows, 's', 'qoh', 'final', false, 1).map(g => g.avg), [50, 50]);
+  assert.strictEqual(stat([], 'qoh', 'final', 1).avg, null);
+});

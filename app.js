@@ -119,18 +119,22 @@ function scoreTile(label, rows, field, stage, page) {
 
 // Bar rows for a group comparison, highest first, hidden groups last.
 function groupRows(rows, key, field, stage) {
-  return breakdown(rows, key, field, stage, !isHR())
+  // HR sees every source and recruiter, however few hires they have.
+  const min = isHR() && (key === 'source' || key === 'recruiter') ? 1 : MIN;
+  return breakdown(rows, key, field, stage, !isHR(), min)
     .sort((a, b) => (b.avg ?? -1) - (a.avg ?? -1) || a.name.localeCompare(b.name))
     .map(g => ({
       label: g.name,
       value: g.avg,
       text: g.avg !== null ? g.avg.toFixed(1) : g.n === 0 ? 'No scores' : g.n < MIN ? `Fewer than ${MIN}` : 'Hidden',
       note: g.avg !== null ? `n = ${g.n}` : '',
+      n: g.n,
     }));
 }
 
 function highest(rows, what) {
-  const shown = rows.filter(r => r.value !== null);
+  // Small groups are listed but never named as highest or lowest.
+  const shown = rows.filter(r => r.value !== null && r.n >= MIN);
   if (shown.length < 2) return 'Not enough groups to compare.';
   const [top, low] = [shown[0], shown[shown.length - 1]];
   if (top.text === low.text) return `No difference in ${what} between the groups shown.`;

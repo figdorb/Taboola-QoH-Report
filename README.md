@@ -13,7 +13,7 @@ Data: [Google Sheet](https://docs.google.com/spreadsheets/d/1mMM3GQq5NyZ3ov9hQsC
 
 Pick a view from the menu at the top right.
 
-Group results need at least 5 hires. Final and provisional scores are never averaged together.
+Group results need at least 5 hires, except that HR sees every source and recruiter by name. Final and provisional scores are never averaged together.
 
 ## Limits of the demo
 - The view switch is not security. There is no sign-in, and `/api/data` returns every row. A real version would check who the user is and filter on the server.
