@@ -44,3 +44,9 @@ test('can show small groups when the minimum is lowered', () => {
   assert.deepStrictEqual(breakdown(rows, 's', 'qoh', 'final', false, 1).map(g => g.avg), [50, 50]);
   assert.strictEqual(stat([], 'qoh', 'final', 1).avg, null);
 });
+test('routes records with missing data to an owner', () => {
+  const { toFix } = require('../lib/metrics');
+  const rows = [{ source: 'Unknown', recruiter: 'Unknown' }, { source: '', recruiter: 'Ann' }, { source: 'Agency', recruiter: 'Ann' }];
+  assert.deepStrictEqual(toFix(rows).map(r => [r.issue, r.owner]),
+    [['No Greenhouse record', 'TA lead or HR operations'], ['Source missing', 'Ann']]);
+});

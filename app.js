@@ -1,4 +1,4 @@
-const { MIN, parseCSV, toRecords, stat, breakdown, filterRows, tooSmall, quarter, benchmark, asOfDate, toCSV } = QoH;
+const { MIN, parseCSV, toRecords, stat, breakdown, filterRows, tooSmall, quarter, benchmark, asOfDate, toCSV, toFix } = QoH;
 const $ = id => document.getElementById(id);
 
 const ROLES = { hr: 'HR', vp: 'Head of department', manager: 'Hiring manager' };
@@ -189,6 +189,17 @@ function spreadCard(rows) {
   return card('Spread of final scores', `${low} of ${scores.length} hires scored below 50.`, histogram(bins, { width: chartWidth(false) }), scores.length);
 }
 
+function fixCard(rows) {
+  const list = toFix(rows);
+  if (!list.length) return null;
+  const columns = [['employee_name', 'Name'], ['employee_id', 'Employee ID'], ['hire_date', 'Hired'], ['issue', 'What is missing'], ['owner', 'Who fixes it']];
+  const table = el('table', {},
+    el('thead', {}, el('tr', {}, ...columns.map(([, t]) => el('th', { textContent: t })))),
+    el('tbody', {}, ...list.map(r => el('tr', {}, ...columns.map(([k]) => el('td', { textContent: r[k] }))))));
+  const takeaway = list.length === 1 ? '1 hire has a missing source or recruiter.' : `${list.length} hires have a missing source or recruiter.`;
+  return card('Records to fix', takeaway, el('div', { className: 'scroll' }, table), list.length, true);
+}
+
 function overview(rows) {
   const count = scored(rows);
   const tiles = el('div', { className: 'tiles' },
@@ -200,6 +211,8 @@ function overview(rows) {
   if (persona.role !== 'manager') cards.push(trendCard(rows));
   cards.push(driversCard(rows));
   if (isHR()) cards.push(spreadCard(rows), groupCard('Final QoH by department', rows, 'department', 'qoh', 'final', 'final QoH', true));
+  const fix = isHR() && fixCard(rows);
+  if (fix) cards.unshift(fix);
   return [tiles, el('div', { className: 'grid-2' }, ...cards)];
 }
 
