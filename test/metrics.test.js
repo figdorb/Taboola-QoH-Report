@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseCSV, toRecords, stat, breakdown, tooSmall, quarter } = require('../lib/metrics');
+const { parseCSV, toRecords, stat, breakdown, tooSmall, quarter, filterRows, benchmark, asOfDate, toCSV } = require('../lib/metrics');
 
 const hires = (n, extra) => Array.from({ length: n }, () => ({ stage: 'final', qoh: '50', ...extra }));
 
@@ -23,3 +23,19 @@ test('blocks a filter that leaves out fewer than 5 hires', () => {
   assert.ok(!tooSmall(hires(12), hires(6)));
 });
 test('labels hire quarters', () => assert.strictEqual(quarter('2026-05-03'), '2026 Q2'));
+test('filters by one value or several', () => {
+  const rows = [{ s: 'a' }, { s: 'b' }, { s: 'c' }];
+  assert.strictEqual(filterRows(rows, { s: 'a' }).length, 1);
+  assert.strictEqual(filterRows(rows, { s: ['a', 'b'] }).length, 2);
+  assert.strictEqual(filterRows(rows, { s: [] }).length, 3);
+});
+test('hides the company average when few hires are outside the view', () => {
+  const all = hires(12);
+  assert.strictEqual(benchmark(all, all.slice(0, 9), 'qoh', 'final', true), null);
+  assert.strictEqual(benchmark(all, all.slice(0, 6), 'qoh', 'final', true), 50);
+  assert.strictEqual(benchmark(all, all, 'qoh', 'final', true), 50);
+});
+test('reads the sheet date', () => assert.strictEqual(asOfDate([['a', 'as_of_date', '2026-12-23']]), '2026-12-23'));
+test('escapes formulas and quotes in the export', () => {
+  assert.strictEqual(toCSV([['=1+1', 'a,"b"']]), '\'=1+1,"a,""b"""');
+});

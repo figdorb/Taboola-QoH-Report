@@ -7,20 +7,23 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>Quality of Hire</h1>
-  <p>Mock data. All names, IDs and scores are invented.</p>
-</header>
-<main>
-  <section class="controls">
-    <label>View as <select id="role"><option value="hr">HR</option><option value="vp">Head of department</option><option value="manager">Hiring manager</option></select></label>
-    <span id="filters"></span>
-  </section>
-  <p class="note">The view switch shows how the access rules would work. It is a demo, not security: there is no sign-in.</p>
-  <p id="status">Loading data…</p>
-  <div id="report"></div>
-</main>
+<div class="app">
+  <aside>
+    <div class="brand"><span class="logo">Q</span><span><strong>Quality of Hire</strong><small>Mock data</small></span></div>
+    <nav id="nav" aria-label="Pages"></nav>
+    <p class="aside-note">All names, IDs and scores are invented. The "view as" menu shows how access rules would work. It is not security: there is no sign-in.</p>
+  </aside>
+  <div class="content">
+    <header>
+      <div id="filters"></div>
+      <div id="viewer"></div>
+    </header>
+    <main id="page"><p class="muted">Loading data…</p></main>
+  </div>
+</div>
+<div id="tip" role="tooltip" hidden></div>
 <script src="lib/metrics.js"></script>
+<script src="charts.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

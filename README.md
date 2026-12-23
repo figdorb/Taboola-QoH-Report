@@ -7,9 +7,11 @@ Data: [Google Sheet](https://docs.google.com/spreadsheets/d/1mMM3GQq5NyZ3ov9hQsC
 ## Views
 | View | Sees |
 |---|---|
-| HR | Individual scores and all comparisons |
+| HR | Overview, sources and recruiters, managers, and individual scores with CSV export |
 | Head of department | Own department, group results only. Hiring managers compared on retention only |
 | Hiring manager | Group results for own hires only |
+
+Pick a view from the menu at the top right.
 
 Group results need at least 5 hires. Final and provisional scores are never averaged together.
 
