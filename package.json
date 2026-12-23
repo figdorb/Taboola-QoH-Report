@@ -1,0 +1,5 @@
+{
+  "name": "taboola-qoh-report",
+  "private": true,
+  "scripts": { "test": "node --test" }
+}
